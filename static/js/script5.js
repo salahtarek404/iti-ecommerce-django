@@ -164,13 +164,14 @@ document.getElementById('confirm-btn').addEventListener('click', () => {
     document.getElementById('cart_data').value = JSON.stringify(cart);
     document.getElementById('total_price').value = total.toFixed(2);
 
-    // Empty the cart in Javascript before submitting
-    cart = [];
-    saveCart();
-
     // Submit the form normally to Django
     document.getElementById('checkout-form').submit();
 });
 
 // Show the cart when the page loads
 showCart();
+
+// Keep the cart open if Django sends the customer back with an error.
+if (document.getElementById('checkout-error') && cart.length > 0) {
+    document.getElementById('checkout').hidden = false;
+}
