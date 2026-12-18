@@ -10,7 +10,7 @@
             {% if product.image %}
             <img src="{{ product.image.url }}" alt="{{ product.name }}">
             {% else %}
-            <img src="{% static 'images/1.jpeg' %}" alt="{{ product.name }}">
+            <img src="{% static 'images/gift-card.svg' %}" alt="{{ product.name }}">
             {% endif %}
         </div>
         <div class="product-info">
@@ -23,7 +23,7 @@
                     data-id="{{ product.id }}"
                     data-name="{{ product.name }}"
                     data-price="{{ product.price }}"
-                    data-image="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/1.jpeg' %}{% endif %}">
+                    data-image="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/gift-card.svg' %}{% endif %}">
                 Add to Cart
             </button>
         </div>
@@ -33,3 +33,4 @@
 {% block extra_scripts %}
 <script src="{% static 'js/script2.js' %}"></script>
 {% endblock %}
+

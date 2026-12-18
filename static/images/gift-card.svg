@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-labelledby="title desc">
+  <title id="title">Gift card on a table</title>
+  <desc id="desc">A cream gift card with a red ribbon, resting on a softly lit wooden table.</desc>
+  <defs>
+    <linearGradient id="table" x2="0" y2="1">
+      <stop stop-color="#d8bd9d"/>
+      <stop offset="1" stop-color="#b58e68"/>
+    </linearGradient>
+    <linearGradient id="card" x2="1" y2="1">
+      <stop stop-color="#fffdf8"/>
+      <stop offset="1" stop-color="#eee5d7"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x2="1" y2="1">
+      <stop stop-color="#c84745"/>
+      <stop offset="1" stop-color="#8e282e"/>
+    </linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="15"/>
+      <feOffset dy="16"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0.045"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+  </defs>
+  <rect width="900" height="650" fill="url(#table)"/>
+  <path d="M0 125 Q240 105 470 130 T900 112 M0 475 Q260 450 500 480 T900 455" fill="none" stroke="#9a7554" stroke-opacity=".22" stroke-width="8"/>
+  <path d="M0 138 Q240 118 470 143 T900 125 M0 488 Q260 463 500 493 T900 468" fill="none" stroke="#f0d9bc" stroke-opacity=".27" stroke-width="3"/>
+  <ellipse cx="465" cy="350" rx="285" ry="185" fill="#76543c" opacity=".17" filter="url(#softShadow)"/>
+  <g transform="rotate(-7 450 320)" filter="url(#softShadow)">
+    <rect x="205" y="153" width="490" height="335" rx="22" fill="url(#card)" stroke="#e4d7c5" stroke-width="3"/>
+    <rect x="205" y="153" width="490" height="335" rx="22" fill="transparent" filter="url(#grain)"/>
+    <path d="M205 265 H695" stroke="url(#ribbon)" stroke-width="54"/>
+    <path d="M410 153 V488" stroke="url(#ribbon)" stroke-width="45"/>
+    <path d="M386 186 C333 152 360 118 399 150 C418 119 468 136 431 180 Z" fill="#a93439"/>
+    <path d="M434 180 C470 128 505 159 460 195 C495 216 471 255 442 213 Z" fill="#c84a48"/>
+    <circle cx="423" cy="190" r="13" fill="#7e252c"/>
+    <text x="463" y="335" text-anchor="middle" font-family="Georgia, serif" font-size="43" fill="#4c4238">A little something</text>
+    <text x="463" y="378" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#9b7657">FOR SOMEONE SPECIAL</text>
+    <path d="M314 417 H612" stroke="#d7c6b1" stroke-width="2"/>
+    <text x="463" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#aa8d70">GIFT CARD</text>
+  </g>
+  <circle cx="770" cy="175" r="31" fill="#f2dfc6" opacity=".55"/>
+  <circle cx="770" cy="175" r="20" fill="#fff2dc" opacity=".55"/>
+</svg>
+

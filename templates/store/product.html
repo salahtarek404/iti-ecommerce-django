@@ -25,13 +25,13 @@
                 {% if product.image %}
                 <img src="{{ product.image.url }}" alt="{{ product.name }}">
                 {% else %}
-                <img src="{% static 'images/1.jpeg' %}" alt="{{ product.name }}">
+                <img src="{% static 'images/gift-card.svg' %}" alt="{{ product.name }}">
                 {% endif %}
                 <h3><a href="{% url 'product_detail' product.id %}">{{ product.name }}</a></h3>
                 <p>{{ product.description }}</p>
                 <p class="price">${{ product.price }}</p>
                 <!-- Add data attributes to help the js cart -->
-                <button class="add-to-cart" data-id="{{ product.id }}" data-name="{{ product.name }}" data-price="{{ product.price }}" data-image="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/1.jpeg' %}{% endif %}">Add to Cart</button>
+                <button class="add-to-cart" data-id="{{ product.id }}" data-name="{{ product.name }}" data-price="{{ product.price }}" data-image="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/gift-card.svg' %}{% endif %}">Add to Cart</button>
             </div>
             {% empty %}
             <p>No products available yet.</p>
@@ -42,3 +42,4 @@
 {% block extra_scripts %}
 <script src="{% static 'js/script2.js' %}"></script>
 {% endblock %}
+
