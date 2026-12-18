@@ -1,6 +1,6 @@
 from decimal import Decimal
 from django.db import transaction
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from .models import Product, Order, OrderItem
 import json
 
@@ -99,4 +99,4 @@ def checkout(request):
             'order': order
         })
     
-    return render(request, 'store/checkout.html')
+    return redirect('cart')
