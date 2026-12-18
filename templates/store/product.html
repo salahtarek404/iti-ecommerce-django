@@ -27,7 +27,7 @@
                 {% else %}
                 <img src="{% static 'images/1.jpeg' %}" alt="{{ product.name }}">
                 {% endif %}
-                <h3>{{ product.name }}</h3>
+                <h3><a href="{% url 'product_detail' product.id %}">{{ product.name }}</a></h3>
                 <p>{{ product.description }}</p>
                 <p class="price">${{ product.price }}</p>
                 <!-- Add data attributes to help the js cart -->

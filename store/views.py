@@ -1,6 +1,12 @@
-from django.shortcuts import render
-from .models import Product, Order, OrderItem
 import json
+from decimal import Decimal
+
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from django.db import transaction
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .models import ContactMessage, Product, Order, OrderItem
 
 def home(request):
     return render(request, 'store/home.html')
@@ -9,6 +15,35 @@ def about(request):
     return render(request, 'store/about.html')
 
 def contact(request):
+    if request.method == 'POST':
+        first_name = request.POST.get('firstName', '').strip()
+        last_name = request.POST.get('lastName', '').strip()
+        email = request.POST.get('email', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        message = request.POST.get('message', '').strip()
+
+        error = None
+        if not first_name or not last_name or not message:
+            error = 'Please fill in your name and message.'
+        elif len(message) > 300:
+            error = 'Please keep your message under 300 characters.'
+        else:
+            try:
+                validate_email(email)
+            except ValidationError:
+                error = 'Please enter a valid email address.'
+
+        if error:
+            return render(request, 'store/contectus.html', {'contact_error': error})
+
+        ContactMessage.objects.create(
+            name=first_name + ' ' + last_name,
+            email=email,
+            phone=phone,
+            message=message
+        )
+        return render(request, 'store/contectus.html', {'contact_success': True})
+
     return render(request, 'store/contectus.html')
 
 def product_list(request):
@@ -22,7 +57,7 @@ def product_list(request):
     })
 
 def product_detail(request, pk):
-    product = Product.objects.get(id=pk)
+    product = get_object_or_404(Product, id=pk)
     return render(request, 'store/product-details.html', {'product': product})
 
 def cart(request):
@@ -30,37 +65,71 @@ def cart(request):
 
 def checkout(request):
     if request.method == 'POST':
-        # Get data from standard HTML form
-        name = request.POST.get('name')
-        phone = request.POST.get('phone')
-        address = request.POST.get('address')
-        total = request.POST.get('total_price')
-        
-        # Parse the shopping cart data from the hidden input
-        cart_data_str = request.POST.get('cart_data')
-        cart_items = json.loads(cart_data_str)
+        name = request.POST.get('name', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        address = request.POST.get('address', '').strip()
 
-        # Create the order in the database
-        order = Order.objects.create(
-            customer_name=name,
-            phone=phone,
-            address=address,
-            total_price=total
-        )
+        try:
+            cart_items = json.loads(request.POST.get('cart_data', ''))
+        except (TypeError, ValueError):
+            cart_items = None
 
-        # Create OrderItems for each product in the cart
-        for item in cart_items:
-            product = Product.objects.get(id=item['id'])
-            OrderItem.objects.create(
-                order=order,
-                product=product,
-                quantity=item['qty'],
-                price=item['price']
+        error = None
+        products_in_order = []
+        total = Decimal('0.00')
+
+        if not name or not address:
+            error = 'Please enter your name and address.'
+        elif not isinstance(cart_items, list) or not cart_items:
+            error = 'Your cart is empty or could not be read. Please try again.'
+
+        if not error:
+            for item in cart_items:
+                if not isinstance(item, dict):
+                    error = 'One of the cart items is not valid. Please try again.'
+                    break
+
+                try:
+                    product_id = int(item.get('id'))
+                    quantity = int(item.get('qty'))
+                except (TypeError, ValueError):
+                    error = 'One of the cart items is not valid. Please try again.'
+                    break
+
+                if quantity < 1 or quantity > 99:
+                    error = 'Please choose a valid quantity for each product.'
+                    break
+
+                product = Product.objects.filter(id=product_id).first()
+                if product is None:
+                    error = 'A product in your cart is no longer available.'
+                    break
+
+                products_in_order.append((product, quantity))
+                total += product.price * quantity
+
+        if error:
+            return render(request, 'store/cart.html', {'checkout_error': error})
+
+        # Use the product prices saved in the database, not prices from the browser.
+        with transaction.atomic():
+            order = Order.objects.create(
+                customer_name=name,
+                phone=phone,
+                address=address,
+                total_price=total
             )
-        
-        # Render the success page
+
+            for product, quantity in products_in_order:
+                OrderItem.objects.create(
+                    order=order,
+                    product=product,
+                    quantity=quantity,
+                    price=product.price
+                )
+
         return render(request, 'store/success.html', {
             'order': order
         })
     
-    return render(request, 'store/checkout.html')
+    return redirect('cart')

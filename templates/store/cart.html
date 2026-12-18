@@ -15,6 +15,10 @@
             <p>Review your items, change quantities, then check out.</p>
         </div>
 
+        {% if checkout_error %}
+        <p id="checkout-error" class="error">{{ checkout_error }}</p>
+        {% endif %}
+
         <!-- Empty state -->
         <div id="empty-cart" class="empty-cart" hidden>
             <h2>Your cart is empty</h2>

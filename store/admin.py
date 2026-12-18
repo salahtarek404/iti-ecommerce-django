@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Product, Order, OrderItem
+from .models import Product, Order, OrderItem, ContactMessage
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
@@ -17,3 +17,9 @@ class OrderAdmin(admin.ModelAdmin):
     list_filter = ('created_at',)
     search_fields = ('customer_name', 'phone')
     inlines = [OrderItemInline]
+
+@admin.register(ContactMessage)
+class ContactMessageAdmin(admin.ModelAdmin):
+    list_display = ('name', 'email', 'phone', 'created_at')
+    search_fields = ('name', 'email', 'message')
+    list_filter = ('created_at',)
