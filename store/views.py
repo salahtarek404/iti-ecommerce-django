@@ -1,6 +1,6 @@
 from decimal import Decimal
 from django.db import transaction
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from .models import Product, Order, OrderItem
 import json
 
@@ -24,7 +24,7 @@ def product_list(request):
     })
 
 def product_detail(request, pk):
-    product = Product.objects.get(id=pk)
+    product = get_object_or_404(Product, id=pk)
     return render(request, 'store/product-details.html', {'product': product})
 
 def cart(request):
