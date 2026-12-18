@@ -28,7 +28,14 @@
 
         <section class="contact-grid" aria-label="Contact form and contact information">
             <div class="contact-form-card">
-                <form id="contact-form">
+                {% if contact_success %}
+                <p class="success-message">Thank you. Your message has been saved.</p>
+                {% endif %}
+                {% if contact_error %}
+                <p class="error">{{ contact_error }}</p>
+                {% endif %}
+                <form id="contact-form" method="POST" action="{% url 'contact' %}">
+                    {% csrf_token %}
                     <div class="field-row">
                         <div class="form-group">
                             <label for="first-name">First name</label>

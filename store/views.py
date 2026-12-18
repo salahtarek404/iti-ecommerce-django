@@ -1,8 +1,12 @@
+import json
 from decimal import Decimal
+
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
-from .models import Product, Order, OrderItem
-import json
+
+from .models import ContactMessage, Product, Order, OrderItem
 
 def home(request):
     return render(request, 'store/home.html')
@@ -11,6 +15,35 @@ def about(request):
     return render(request, 'store/about.html')
 
 def contact(request):
+    if request.method == 'POST':
+        first_name = request.POST.get('firstName', '').strip()
+        last_name = request.POST.get('lastName', '').strip()
+        email = request.POST.get('email', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        message = request.POST.get('message', '').strip()
+
+        error = None
+        if not first_name or not last_name or not message:
+            error = 'Please fill in your name and message.'
+        elif len(message) > 300:
+            error = 'Please keep your message under 300 characters.'
+        else:
+            try:
+                validate_email(email)
+            except ValidationError:
+                error = 'Please enter a valid email address.'
+
+        if error:
+            return render(request, 'store/contectus.html', {'contact_error': error})
+
+        ContactMessage.objects.create(
+            name=first_name + ' ' + last_name,
+            email=email,
+            phone=phone,
+            message=message
+        )
+        return render(request, 'store/contectus.html', {'contact_success': True})
+
     return render(request, 'store/contectus.html')
 
 def product_list(request):
