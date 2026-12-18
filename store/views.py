@@ -9,7 +9,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from .models import ContactMessage, Product, Order, OrderItem
 
 def home(request):
-    return render(request, 'store/home.html')
+    products = Product.objects.all()
+    return render(request, 'store/home.html', {'products': products})
 
 def about(request):
     return render(request, 'store/about.html')
